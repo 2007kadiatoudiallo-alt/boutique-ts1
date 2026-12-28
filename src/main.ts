@@ -83,6 +83,8 @@
 import "./style.css";
 import { catalogue } from "./catalogue.ts";
 import { formatPrix } from "./outils.ts";
+import type { LignePanier } from "./types.ts";
+import { ajouterAuPanier, nombreArticles, retirerDuPanier, totalPanier } from "./panier.ts";
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
   const element = document.querySelector<T>(selecteur);
@@ -128,3 +130,10 @@ function afficherCatalogue(): void {
 }
 
 afficherCatalogue();
+
+let essai: LignePanier[] = [];
+essai = ajouterAuPanier(essai, catalogue[0]);
+essai = ajouterAuPanier(essai, catalogue[0]);
+essai = ajouterAuPanier(essai, catalogue[2]);
+console.log(nombreArticles(essai), formatPrix(totalPanier(essai))); // attendu : 3 "62 000 F CFA"
+console.log(retirerDuPanier(essai, 1).length); // attendu : 1
