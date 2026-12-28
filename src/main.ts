@@ -59,5 +59,6 @@
 
 // setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
 
+import "./style.css";
 
 console.log("La boutique démarre");
