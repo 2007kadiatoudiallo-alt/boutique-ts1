@@ -29,6 +29,23 @@ export function ajouterAuPanier(
   );
 }
 
+export function changerQuantite(
+  panier: readonly LignePanier[],
+  idProduit: number,
+  ecart: number
+): LignePanier[] {
+  return panier
+    .map((ligne) => {
+      if (ligne.produit.id !== idProduit) {
+        return ligne;
+      }
+
+      const nouvelleQuantite = Math.min(ligne.produit.stock, ligne.quantite + ecart);
+      return { ...ligne, quantite: nouvelleQuantite };
+    })
+    .filter((ligne) => ligne.quantite > 0);
+}
+
 export function retirerDuPanier(
   panier: readonly LignePanier[],
   idProduit: number
