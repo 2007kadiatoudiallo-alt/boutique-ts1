@@ -20,6 +20,8 @@ function trouver<T extends HTMLElement>(selecteur: string): T {
 let panier: LignePanier[] = [];
 const zoneCatalogue = trouver<HTMLDivElement>("#catalogue");
 const listePanier = trouver<HTMLUListElement>("#lignes-panier");
+const messagePanierVide = trouver<HTMLParagraphElement>("#panier-vide");
+const boutonVider = trouver<HTMLButtonElement>("#vider-panier");
 const zoneTotal = trouver<HTMLElement>("#total");
 const compteur = trouver<HTMLSpanElement>("#compteur");
 const champRecherche = trouver<HTMLInputElement>("#recherche");
@@ -97,11 +99,29 @@ function creerLignePanier(ligne: LignePanier): HTMLLIElement {
   return item;
 }
 
+function mettreAJourEtatPanier(): void {
+  const estVide = panier.length === 0;
+  messagePanierVide.hidden = !estVide;
+  boutonVider.disabled = estVide;
+}
+
 function afficherPanier(): void {
   listePanier.replaceChildren(...panier.map(creerLignePanier));
   zoneTotal.textContent = formatPrix(totalPanier(panier));
   compteur.textContent = String(nombreArticles(panier));
+  mettreAJourEtatPanier();
 }
+
+boutonVider.addEventListener("click", () => {
+  if (panier.length === 0) {
+    return;
+  }
+  if (!window.confirm("Voulez-vous vraiment vider le panier ?")) {
+    return;
+  }
+  panier = [];
+  afficherPanier();
+});
 
 afficherCatalogue();
 afficherPanier();
