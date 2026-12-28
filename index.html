@@ -30,6 +30,13 @@
               <option value="accessoires">Accessoires</option>
               <option value="maison">Maison</option>
             </select>
+
+            <select id="tri">
+              <option value="aucun">Ordre du catalogue</option>
+              <option value="prix-croissant">Prix croissant</option>
+              <option value="prix-decroissant">Prix décroissant</option>
+              <option value="nom">Nom (A à Z)</option>
+            </select>
           </div>
 
           <div id="catalogue" class="grille"></div>
@@ -37,17 +44,12 @@
 
         <aside class="panier">
           <h2>Mon panier</h2>
-          <section id="panier-section">
-  <h2>Panier</h2>
-  <p id="panier-vide">Votre panier est vide.</p>
-  <ul id="liste-panier"></ul>
-  <p>Total : <strong id="total-panier">0 F</strong></p>
-  <button id="vider-panier" type="button" disabled>Vider le panier</button>
-</section>
+          <p id="panier-vide">Votre panier est vide.</p>
           <ul id="lignes-panier"></ul>
           <p class="total">
             Total : <strong id="total">0 F CFA</strong>
           </p>
+          <button id="vider-panier" type="button" disabled>Vider le panier</button>
         </aside>
 
       </main>

@@ -1,7 +1,7 @@
 import "./style.css";
 import { catalogue } from "./catalogue.ts";
-import { formatPrix } from "./outils.ts";
-import type { LignePanier, Produit } from "./types.ts";
+import { estTri, formatPrix, trierProduits } from "./outils.ts";
+import type { LignePanier, Produit, Tri } from "./types.ts";
 import {
   ajouterAuPanier,
   changerQuantite,
@@ -20,6 +20,8 @@ function trouver<T extends HTMLElement>(selecteur: string): T {
 }
 
 let panier: LignePanier[] = [];
+let triActuel: Tri = "aucun";
+
 const zoneCatalogue = trouver<HTMLDivElement>("#catalogue");
 const listePanier = trouver<HTMLUListElement>("#lignes-panier");
 const messagePanierVide = trouver<HTMLParagraphElement>("#panier-vide");
@@ -28,6 +30,7 @@ const zoneTotal = trouver<HTMLElement>("#total");
 const compteur = trouver<HTMLSpanElement>("#compteur");
 const champRecherche = trouver<HTMLInputElement>("#recherche");
 const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
+const selectTri = trouver<HTMLSelectElement>("#tri");
 
 function creerCarte(produit: Produit): HTMLElement {
   const carte = document.createElement("article");
@@ -78,12 +81,14 @@ function produitsAffiches(): Produit[] {
   const categorieChoisie = filtreCategorie.value;
   const terme = champRecherche.value.trim().toLowerCase();
 
-  return catalogue.filter((produit) => {
+  const filtres = catalogue.filter((produit) => {
     const correspondCategorie =
       categorieChoisie === "toutes" || produit.categorie === categorieChoisie;
     const correspondRecherche = produit.nom.toLowerCase().includes(terme);
     return correspondCategorie && correspondRecherche;
   });
+
+  return trierProduits(filtres, triActuel);
 }
 
 function afficherCatalogue(): void {
@@ -163,6 +168,14 @@ boutonVider.addEventListener("click", () => {
   }
   panier = [];
   afficherPanier();
+  afficherCatalogue();
+});
+
+selectTri.addEventListener("change", () => {
+  if (!estTri(selectTri.value)) {
+    return;
+  }
+  triActuel = selectTri.value;
   afficherCatalogue();
 });
 
