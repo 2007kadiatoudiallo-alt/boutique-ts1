@@ -66,3 +66,8 @@ console.log("La boutique démarre");
 import "./style.css";
 import { catalogue } from "./catalogue";
 console.log(catalogue) 
+
+
+import { formatPrix } from "./outils.ts";
+
+console.log(formatPrix(62000));
