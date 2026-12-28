@@ -5,10 +5,13 @@ import type { LignePanier, Produit, Tri } from "./types.ts";
 import {
   ajouterAuPanier,
   changerQuantite,
+  CODE_PROMO,
+  codeValide,
   nombreArticles,
   quantiteDans,
+  REMISE_POURCENT,
+  resumeCommande,
   retirerDuPanier,
-  totalPanier,
 } from "./panier.ts";
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
@@ -21,11 +24,18 @@ function trouver<T extends HTMLElement>(selecteur: string): T {
 
 let panier: LignePanier[] = [];
 let triActuel: Tri = "aucun";
+let codePromoActif = "";
 
 const zoneCatalogue = trouver<HTMLDivElement>("#catalogue");
 const listePanier = trouver<HTMLUListElement>("#lignes-panier");
 const messagePanierVide = trouver<HTMLParagraphElement>("#panier-vide");
 const boutonVider = trouver<HTMLButtonElement>("#vider-panier");
+const formPromo = trouver<HTMLFormElement>("#form-promo");
+const champPromo = trouver<HTMLInputElement>("#code-promo");
+const messagePromo = trouver<HTMLParagraphElement>("#message-promo");
+const zoneSousTotal = trouver<HTMLElement>("#sous-total");
+const zoneRemise = trouver<HTMLElement>("#remise");
+const zoneLivraison = trouver<HTMLElement>("#livraison");
 const zoneTotal = trouver<HTMLElement>("#total");
 const compteur = trouver<HTMLSpanElement>("#compteur");
 const champRecherche = trouver<HTMLInputElement>("#recherche");
@@ -154,10 +164,32 @@ function mettreAJourEtatPanier(): void {
 
 function afficherPanier(): void {
   listePanier.replaceChildren(...panier.map(creerLignePanier));
-  zoneTotal.textContent = formatPrix(totalPanier(panier));
   compteur.textContent = String(nombreArticles(panier));
+
+  const resume = resumeCommande(panier, codePromoActif);
+  zoneSousTotal.textContent = formatPrix(resume.sousTotal);
+  zoneRemise.textContent = formatPrix(resume.remise);
+  zoneLivraison.textContent =
+    resume.livraison === 0 ? "Offerte" : formatPrix(resume.livraison);
+  zoneTotal.textContent = formatPrix(resume.total);
+
   mettreAJourEtatPanier();
 }
+
+formPromo.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const saisie = champPromo.value;
+
+  if (codeValide(saisie)) {
+    codePromoActif = CODE_PROMO;
+    messagePromo.textContent = `Code ${CODE_PROMO} appliqué: ${REMISE_POURCENT} % de remise.`;
+  } else {
+    codePromoActif = "";
+    messagePromo.textContent = "Code inconnu.";
+  }
+
+  afficherPanier();
+});
 
 boutonVider.addEventListener("click", () => {
   if (panier.length === 0) {
