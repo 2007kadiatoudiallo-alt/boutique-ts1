@@ -30,3 +30,16 @@ npm run dev
 
 # Compiler pour la production et vérifier TypeScript
 npm run build
+
+## Partie 2
+
+Fonctionnalités ajoutées dans cette version :
+- Message de panier vide et bouton **Vider le panier** avec confirmation.
+- Respect du stock des produits (plafonnement dans `panier.ts`, affichage de l'état sur les cartes, mise à jour du catalogue après chaque action).
+- Modification directe des quantités dans le panier avec les boutons `-` et `+` (suppression automatique à 0).
+- Tri du catalogue (`Ordre du catalogue`, `Prix croissant`, `Prix décroissant`, `Nom (A à Z)`) combiné avec la recherche et la catégorie, via garde de type `estTri`.
+- Résumé de commande avec remise et frais de livraison calculés après remise (`Offerte` à partir de 30 000 F CFA, sinon 2 000 F CFA).
+- Persistance du panier dans `localStorage` (`boutique-panier`) avec validation stricte à la relecture.
+
+### Code promo de test
+- **`TERANGA10`** : 10 % de remise sur le sous-total (accepté en minuscules et avec espaces autour).
