@@ -62,3 +62,7 @@
 import "./style.css";
 
 console.log("La boutique démarre");
+
+import "./style.css";
+import { catalogue } from "./catalogue";
+console.log(catalogue) 
